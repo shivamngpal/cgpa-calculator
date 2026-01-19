@@ -3,17 +3,19 @@ import Input from './components/Input';
 import Button from './components/Button';
 
 // Grade Calculation Helper
-const getGradePoint = (marks) => {
+// GGSIPU Grading System Helper
+const getGradeInfo = (marks) => {
   const m = parseFloat(marks);
-  if (isNaN(m)) return 0;
-  if (m >= 91) return 10;
-  if (m >= 81) return 9;
-  if (m >= 71) return 8;
-  if (m >= 61) return 7;
-  if (m >= 51) return 6;
-  if (m >= 41) return 5;
-  if (m >= 33) return 4;
-  return 0; // Fail
+  if (isNaN(m)) return { point: 0, grade: '-' };
+
+  if (m >= 90) return { point: 10, grade: 'O' };
+  if (m >= 75) return { point: 9, grade: 'A+' };
+  if (m >= 65) return { point: 8, grade: 'A' };
+  if (m >= 55) return { point: 7, grade: 'B+' };
+  if (m >= 50) return { point: 6, grade: 'B' };
+  if (m >= 45) return { point: 5, grade: 'C' };
+  if (m >= 40) return { point: 4, grade: 'P' };
+  return { point: 0, grade: 'F' };
 };
 
 function App() {
@@ -76,7 +78,7 @@ function App() {
         break;
       }
 
-      const gp = getGradePoint(marks);
+      const { point: gp } = getGradeInfo(marks);
       totalPoints += (gp * c);
       totalCredits += c;
     }
@@ -93,7 +95,7 @@ function App() {
 
   return (
     <div style={{ width: '100%' }}>
-      <h1 className="title">CGPA Calculator</h1>
+      <h1 className="title">GGSIPU CGPA Calculator</h1>
 
       <div className="card fade-in">
         {/* Header Control */}
@@ -123,6 +125,7 @@ function App() {
           <div className="row" style={{ fontWeight: 'bold', color: 'var(--accent)', fontSize: '0.9rem' }}>
             <div style={{ width: '40px' }}>#</div>
             <div style={{ flex: 1 }}>Marks (0-100)</div>
+            <div style={{ width: '60px', textAlign: 'center' }}>Grade</div>
             <div style={{ flex: 1 }}>Credits</div>
           </div>
 
@@ -136,6 +139,9 @@ function App() {
                   value={row.marks}
                   onChange={(e) => handleInputChange(index, 'marks', e.target.value)}
                 />
+              </div>
+              <div style={{ width: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'var(--text-primary)' }}>
+                {getGradeInfo(row.marks).grade}
               </div>
               <div style={{ flex: 1 }}>
                 <Input
